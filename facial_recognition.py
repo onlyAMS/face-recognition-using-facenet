@@ -1,5 +1,5 @@
 import cv2
-from facial_transformations import full_transformation, get_facial_points, get_min_max_points, draw_bounding_box, load_face_emb
+from face_utils import full_transformation, get_facial_points, get_min_max_points, draw_bounding_box, load_face_emb
 from facenet_pytorch import InceptionResnetV1
 import torch
 import torch.nn.functional as F
