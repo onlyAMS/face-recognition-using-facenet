@@ -6,7 +6,7 @@ from PIL import Image
 import sqlite3
 import torch
 
-conn = sqlite3.connect('face_debugging.db')
+conn = sqlite3.connect('my_database.db')
 cur = conn.cursor()
 
 
@@ -17,8 +17,9 @@ FaceLandmarkerOptions = mp.tasks.vision.FaceLandmarkerOptions
 RunningMode = mp.tasks.vision.RunningMode
 
 # setup model
+landmarker_path = model_path = "face_landmarker.task"
 options = FaceLandmarkerOptions(
-    base_options=BaseOptions(model_asset_path="face_landmarker.task"),
+    base_options=BaseOptions(model_asset_path=landmarker_path),
     running_mode=RunningMode.IMAGE,
     num_faces=1
 )
@@ -130,7 +131,7 @@ def full_transformation(image):
     return face
 
 def load_face_emb():
-    cur.execute("SELECT name, embedding FROM test_embeddings")
+    cur.execute("SELECT name, embedding FROM face_embeddings")
     rows = cur.fetchall()
 
     data = []
